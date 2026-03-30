@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gym Management MVC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var currentRole = ViewBag.CurrentRole as string;
+        var isDashboard = !string.IsNullOrWhiteSpace(currentRole);
+    }
+
+    @if (isDashboard)
+    {
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div class="brand-block">
+                    <div class="brand-logo">IK</div>
+                    <div>
+                        <h1>The Kinetic Authority</h1>
+                        <p>Elite Management Suite</p>
+                    </div>
+                </div>
+
+                <nav class="menu-list">
+                    @if (currentRole == "Member")
+                    {
+                        <a class="menu-item active" asp-controller="Member" asp-action="Dashboard"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">calendar_month</span>Lịch tập</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">query_stats</span>Chỉ số cơ thể</a>
+                    }
+                    else if (currentRole == "Receptionist")
+                    {
+                        <a class="menu-item active" asp-controller="Receptionist" asp-action="Dashboard"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">group_add</span>Đăng ký hội viên</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">payments</span>Hóa đơn</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">lock</span>Locker</a>
+                    }
+                    else if (currentRole == "Trainer")
+                    {
+                        <a class="menu-item active" asp-controller="Trainer" asp-action="Dashboard"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">groups</span>Học viên</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">event</span>Lịch PT</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">checklist</span>Giáo án</a>
+                    }
+                    else if (currentRole == "Admin")
+                    {
+                        <a class="menu-item active" asp-controller="Admin" asp-action="Dashboard"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">groups</span>Hội viên</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">badge</span>Nhân sự</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">fitness_center</span>Thiết bị</a>
+                        <a class="menu-item" href="#"><span class="material-symbols-outlined">bar_chart</span>Báo cáo</a>
+                    }
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a class="menu-item" asp-controller="Home" asp-action="Index"><span class="material-symbols-outlined">home</span>Trang chủ</a>
+                    <a class="menu-item" asp-controller="Auth" asp-action="Login"><span class="material-symbols-outlined">logout</span>Đăng xuất</a>
+                </div>
+            </aside>
+
+            <div class="main-panel">
+                <header class="topbar">
+                    <div>
+                        <div class="eyebrow">Luxury Gym Platform</div>
+                        <div class="page-title">@ViewData["Title"]</div>
+                    </div>
+                    <div class="topbar-actions">
+                        <button class="icon-button" type="button"><span class="material-symbols-outlined">notifications</span></button>
+                        <button class="primary-button" type="button">Quick Action</button>
+                    </div>
+                </header>
+
+                <main class="page-body">
+                    @if (TempData["Toast"] is string toast)
+                    {
+                        <div class="toast">@toast</div>
+                    }
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        @if (TempData["Toast"] is string toast)
+        {
+            <div class="floating-toast">@toast</div>
+        }
+        @RenderBody()
+    }
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

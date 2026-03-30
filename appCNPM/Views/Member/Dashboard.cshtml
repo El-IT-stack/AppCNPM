@@ -1,0 +1,83 @@
+@model MemberDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Hội viên";
+}
+
+<section class="dashboard-section">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Member command center</div>
+            <h2>@Model.MemberName</h2>
+        </div>
+        <div class="inline-chip">@Model.MembershipPlan</div>
+    </div>
+
+    <div class="stats-grid">
+        @foreach (var item in Model.SummaryCards)
+        {
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="material-symbols-outlined">@item.Icon</span>
+                    <span class="muted-label">@item.Title</span>
+                </div>
+                <h3>@item.Value</h3>
+                <p>@item.Delta</p>
+            </article>
+        }
+    </div>
+
+    <div class="content-grid two-thirds">
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Upcoming sessions</div>
+                    <h3>Lịch tập cá nhân</h3>
+                </div>
+                <div class="inline-chip">Buổi gần nhất: @Model.NextSession.ToString("dd/MM/yyyy HH:mm")</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ngày giờ</th>
+                            <th>PT</th>
+                            <th>Loại buổi</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Sessions)
+                    {
+                        <tr>
+                            <td>@item.StartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.TrainerName</td>
+                            <td>@item.SessionType</td>
+                            <td><span class="badge warning">@item.Status</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="surface-card highlight-panel">
+            <div class="eyebrow">Body overview</div>
+            <h3>Tiến độ tháng này</h3>
+            <div class="metric-stack">
+                <div>
+                    <span>Buổi tập hoàn thành</span>
+                    <strong>16 / 20</strong>
+                </div>
+                <div>
+                    <span>Calories trung bình</span>
+                    <strong>542 kcal</strong>
+                </div>
+                <div>
+                    <span>Giờ ngủ trung bình</span>
+                    <strong>7.4 giờ</strong>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="landing-nav">
+    <div class="landing-brand">THE KINETIC AUTHORITY</div>
+    <div class="landing-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Reports</a>
+        <a href="#roles">Logs</a>
+    </div>
+    <div class="landing-actions">
+        <a class="icon-button" href="#"><span class="material-symbols-outlined">notifications</span></a>
+        <a class="primary-button" asp-controller="Auth" asp-action="Login">Quick Action</a>
+    </div>
+</section>
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-kicker">Elite Management Suite</span>
+        <h1>Trải nghiệm Fitness <span>Đẳng cấp</span></h1>
+        <p>Hệ thống quản lý phòng gym theo đúng bộ thiết kế, tập trung vào điều hướng rõ ràng, bề mặt phân tầng và dữ liệu vận hành trực quan.</p>
+        <div class="hero-buttons">
+            <a class="primary-button" asp-controller="Auth" asp-action="Register">Đăng ký hội viên</a>
+            <a class="secondary-button" asp-controller="Auth" asp-action="Login">Đăng nhập hệ thống</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block" id="overview">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Overview</div>
+            <h2>Thiết kế đúng hệ thống gym đa vai trò</h2>
+        </div>
+        <p class="section-note">Bố cục dùng tonal layering, không lạm dụng border, ưu tiên khoảng thở và phân cấp bằng surface.</p>
+    </div>
+
+    <div class="feature-grid three">
+        <article class="surface-card">
+            <span class="material-symbols-outlined card-icon">groups</span>
+            <h3>Hội viên</h3>
+            <p>Xem gói tập, chỉ số cơ thể, lịch PT và lịch sử buổi tập.</p>
+        </article>
+        <article class="surface-card">
+            <span class="material-symbols-outlined card-icon">support_agent</span>
+            <h3>Lễ tân</h3>
+            <p>Check-in, đăng ký hội viên, lập hóa đơn và quản lý locker tại quầy.</p>
+        </article>
+        <article class="surface-card">
+            <span class="material-symbols-outlined card-icon">badge</span>
+            <h3>Quản trị viên</h3>
+            <p>Giám sát nhân sự, thiết bị, KPI, doanh thu và hiệu suất toàn hệ thống.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section-block alt" id="features">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Dashboard system</div>
+            <h2>Điều hướng theo từng thiết kế màn hình</h2>
+        </div>
+    </div>
+
+    <div class="feature-grid four">
+        <a class="surface-card role-link" asp-controller="Member" asp-action="Dashboard">
+            <span class="material-symbols-outlined card-icon">person</span>
+            <h3>Dashboard Hội viên</h3>
+        </a>
+        <a class="surface-card role-link" asp-controller="Receptionist" asp-action="Dashboard">
+            <span class="material-symbols-outlined card-icon">support_agent</span>
+            <h3>Dashboard Lễ tân</h3>
+        </a>
+        <a class="surface-card role-link" asp-controller="Trainer" asp-action="Dashboard">
+            <span class="material-symbols-outlined card-icon">sports_gymnastics</span>
+            <h3>Dashboard Huấn luyện viên</h3>
+        </a>
+        <a class="surface-card role-link" asp-controller="Admin" asp-action="Dashboard">
+            <span class="material-symbols-outlined card-icon">admin_panel_settings</span>
+            <h3>Dashboard Quản trị viên</h3>
+        </a>
+    </div>
+</section>

@@ -1,0 +1,96 @@
+@model TrainerDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Huấn luyện viên";
+}
+
+<section class="dashboard-section">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Trainer command center</div>
+            <h2>@Model.TrainerName</h2>
+        </div>
+        <div class="inline-chip">Strength & Conditioning</div>
+    </div>
+
+    <div class="stats-grid">
+        @foreach (var item in Model.SummaryCards)
+        {
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="material-symbols-outlined">@item.Icon</span>
+                    <span class="muted-label">@item.Title</span>
+                </div>
+                <h3>@item.Value</h3>
+                <p>@item.Delta</p>
+            </article>
+        }
+    </div>
+
+    <div class="content-grid equal">
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Students</div>
+                    <h3>Học viên phụ trách</h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Họ tên</th>
+                            <th>Cân nặng</th>
+                            <th>Body Fat</th>
+                            <th>Buổi tháng này</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Students)
+                    {
+                        <tr>
+                            <td>@item.FullName</td>
+                            <td>@item.WeightKg kg</td>
+                            <td>@item.BodyFatPercent %</td>
+                            <td>@item.SessionsThisMonth</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Schedule</div>
+                    <h3>Lịch PT</h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Học viên</th>
+                            <th>Buổi tập</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.TodaySessions)
+                    {
+                        <tr>
+                            <td>@item.StartTime.ToString("dd/MM HH:mm")</td>
+                            <td>@item.MemberName</td>
+                            <td>@item.SessionType</td>
+                            <td><span class="badge warning">@item.Status</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </div>
+</section>

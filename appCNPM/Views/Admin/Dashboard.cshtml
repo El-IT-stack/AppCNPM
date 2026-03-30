@@ -1,0 +1,136 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Quản trị viên";
+}
+
+<section class="dashboard-section">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Admin command center</div>
+            <h2>Tổng quan vận hành hệ thống</h2>
+        </div>
+        <form method="get" class="search-inline">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" placeholder="Lọc hội viên theo tên / mã / SĐT" />
+            <button class="primary-button" type="submit">Lọc dữ liệu</button>
+        </form>
+    </div>
+
+    <div class="stats-grid">
+        @foreach (var item in Model.SummaryCards)
+        {
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="material-symbols-outlined">@item.Icon</span>
+                    <span class="muted-label">@item.Title</span>
+                </div>
+                <h3>@item.Value</h3>
+                <p>@item.Delta</p>
+            </article>
+        }
+    </div>
+
+    <div class="content-grid stacked">
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Members</div>
+                    <h3>Danh sách hội viên</h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Họ tên</th>
+                            <th>SĐT</th>
+                            <th>Gói tập</th>
+                            <th>Hết hạn</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Members)
+                    {
+                        <tr>
+                            <td>@item.Code</td>
+                            <td>@item.FullName</td>
+                            <td>@item.Phone</td>
+                            <td>@item.MembershipPlan</td>
+                            <td>@item.ExpiryDate.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge @(item.Status == MembershipStatus.Active ? "success" : item.Status == MembershipStatus.Pending ? "warning" : "danger")">@item.Status</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <div class="content-grid equal">
+            <article class="surface-card">
+                <div class="table-header">
+                    <div>
+                        <div class="eyebrow">Trainer KPI</div>
+                        <h3>Huấn luyện viên</h3>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Họ tên</th>
+                                <th>Chuyên môn</th>
+                                <th>Học viên</th>
+                                <th>Đánh giá</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Trainers)
+                        {
+                            <tr>
+                                <td>@item.FullName</td>
+                                <td>@item.Specialty</td>
+                                <td>@item.ActiveStudents</td>
+                                <td>@item.Rating</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="surface-card">
+                <div class="table-header">
+                    <div>
+                        <div class="eyebrow">Equipment</div>
+                        <h3>Thiết bị</h3>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tên thiết bị</th>
+                                <th>Khu vực</th>
+                                <th>Trạng thái</th>
+                                <th>Bảo trì gần nhất</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Equipment)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.Area</td>
+                                <td><span class="badge @(item.Status == "Active" ? "success" : "secondary")">@item.Status</span></td>
+                                <td>@item.LastMaintenance.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

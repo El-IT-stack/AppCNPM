@@ -1,0 +1,99 @@
+@model ReceptionistDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Lễ tân";
+}
+
+<section class="dashboard-section">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Reception desk</div>
+            <h2>Điều phối quầy lễ tân</h2>
+        </div>
+        <form method="get" class="search-inline">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" placeholder="Tìm hội viên theo mã, tên, SĐT" />
+            <button class="primary-button" type="submit">Tìm</button>
+        </form>
+    </div>
+
+    <div class="stats-grid">
+        @foreach (var item in Model.SummaryCards)
+        {
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="material-symbols-outlined">@item.Icon</span>
+                    <span class="muted-label">@item.Title</span>
+                </div>
+                <h3>@item.Value</h3>
+                <p>@item.Delta</p>
+            </article>
+        }
+    </div>
+
+    <div class="content-grid equal">
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Recent members</div>
+                    <h3>Hội viên gần đây</h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="memberTable">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Họ tên</th>
+                            <th>Gói tập</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.RecentMembers)
+                    {
+                        <tr>
+                            <td>@item.Code</td>
+                            <td>@item.FullName</td>
+                            <td>@item.MembershipPlan</td>
+                            <td><span class="badge @(item.Status == MembershipStatus.Active ? "success" : item.Status == MembershipStatus.Pending ? "warning" : "danger")">@item.Status</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="surface-card">
+            <div class="table-header">
+                <div>
+                    <div class="eyebrow">Invoices</div>
+                    <h3>Hóa đơn gần đây</h3>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã HĐ</th>
+                            <th>Khách hàng</th>
+                            <th>Dịch vụ</th>
+                            <th>Số tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.RecentInvoices)
+                    {
+                        <tr>
+                            <td>@item.InvoiceCode</td>
+                            <td>@item.MemberName</td>
+                            <td>@item.ServiceName</td>
+                            <td>@item.Amount.ToString("N0") đ</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </div>
+</section>

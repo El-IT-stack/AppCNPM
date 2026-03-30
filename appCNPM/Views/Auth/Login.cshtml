@@ -1,0 +1,64 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="auth-shell">
+    <div class="auth-background auth-background-left"></div>
+    <div class="auth-background auth-background-right"></div>
+
+    <div class="auth-card glass-card">
+        <div class="auth-brand">
+            <div class="brand-logo large">IK</div>
+            <h1>IronCore Gym</h1>
+            <p>The Kinetic Authority</p>
+        </div>
+
+        <div class="auth-header">
+            <h2>Đăng nhập</h2>
+            <span>Chào mừng bạn quay lại với hệ thống quản lý.</span>
+        </div>
+
+        <form method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="validation-text"></div>
+
+            <div class="form-group">
+                <label asp-for="Identifier"></label>
+                <div class="input-wrap">
+                    <span class="material-symbols-outlined">person</span>
+                    <input asp-for="Identifier" placeholder="Nhập tài khoản / email / số điện thoại" />
+                </div>
+                <span asp-validation-for="Identifier" class="validation-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <div class="input-wrap">
+                    <span class="material-symbols-outlined">lock</span>
+                    <input asp-for="Password" placeholder="Nhập mật khẩu" />
+                </div>
+                <span asp-validation-for="Password" class="validation-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Role">Vai trò</label>
+                <div class="input-wrap">
+                    <span class="material-symbols-outlined">badge</span>
+                    <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+                </div>
+                <span asp-validation-for="Role" class="validation-text"></span>
+            </div>
+
+            <button class="primary-button full-width" type="submit">Đăng nhập</button>
+        </form>
+
+        <div class="auth-footer">
+            <span>Chưa có tài khoản?</span>
+            <a asp-controller="Auth" asp-action="Register">Đăng ký hội viên</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

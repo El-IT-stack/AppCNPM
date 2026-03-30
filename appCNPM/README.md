@@ -1,0 +1,34 @@
+# GymManagementMvc
+
+Project ASP.NET Core MVC dựng theo bộ thiết kế gym management trong file người dùng cung cấp.
+
+## Màn hình đã dựng
+- Trang chủ
+- Đăng nhập
+- Đăng ký hội viên
+- Dashboard hội viên
+- Dashboard lễ tân
+- Dashboard huấn luyện viên
+- Dashboard quản trị viên
+
+## Cấu trúc chính
+- `Controllers`: điều hướng theo từng vai trò
+- `Services/DemoDataService.cs`: dữ liệu mẫu chạy in-memory
+- `Views/Shared/_Layout.cshtml`: layout chung, sidebar, topbar
+- `wwwroot/css/site.css`: toàn bộ design system và layout
+- `wwwroot/js/site.js`: tương tác giao diện cơ bản
+
+## Chạy project
+```bash
+dotnet restore
+dotnet run
+```
+
+## Route chính
+- `/`
+- `/Auth/Login`
+- `/Auth/Register`
+- `/Member/Dashboard`
+- `/Receptionist/Dashboard`
+- `/Trainer/Dashboard`
+- `/Admin/Dashboard`
